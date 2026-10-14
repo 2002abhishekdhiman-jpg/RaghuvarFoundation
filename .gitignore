@@ -1,0 +1,136 @@
+# =========================================================
+# Dependencies
+# =========================================================
+
+node_modules/
+**/node_modules/
+
+# =========================================================
+# OS / Editor
+# =========================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# =========================================================
+# Environment / Secrets
+# =========================================================
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+.env.*
+!.env.example
+
+# =========================================================
+# Next.js Frontend
+# =========================================================
+
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Next.js cache
+frontend/.next/cache/
+
+# Vercel
+frontend/.vercel/
+
+# TypeScript
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Testing / Coverage
+frontend/coverage/
+frontend/.nyc_output/
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/*.log
+
+# =========================================================
+# Laravel Backend
+# =========================================================
+
+backend/vendor/
+
+# Laravel environment
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Laravel cache / generated files
+backend/bootstrap/cache/*.php
+
+# Laravel storage
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/public/*
+
+# Keep Laravel storage directories
+!backend/storage/logs/.gitignore
+!backend/storage/framework/cache/.gitignore
+!backend/storage/framework/sessions/.gitignore
+!backend/storage/framework/views/.gitignore
+!backend/storage/app/public/.gitignore
+
+# Laravel testing
+backend/phpunit.xml
+backend/.phpunit.result.cache
+
+# Laravel Pint
+backend/.pint.cache
+
+# =========================================================
+# PHP
+# =========================================================
+
+*.phpunit.result.cache
+.phpunit.result.cache
+
+# Composer
+composer.phar
+
+# =========================================================
+# Database / Local Development
+# =========================================================
+
+*.sqlite
+*.sqlite3
+*.db
+
+# Local database dumps
+*.sql
+*.sql.gz
+
+# =========================================================
+# Logs
+# =========================================================
+
+*.log
+logs/
+
+# =========================================================
+# Temporary / Backup Files
+# =========================================================
+
+*.tmp
+*.temp
+*.bak
+*.backup
+*~

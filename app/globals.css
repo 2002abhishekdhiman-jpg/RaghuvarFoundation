@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #f0a30a;
+  --color-brand-dark: #d98f00;
+  --color-ink: #0e1a3a;
+  --color-forest: #0b5a48;
+  --color-forest-dark: #073e33;
+  --color-forest-light: #117a63;
+  --color-cream: #f7f1e7;
+  --color-mute: #6b7280;
+  --color-danger: #e5484d;
+  --color-danger-dark: #c53740;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; }
+.wrap { max-width: 1140px; margin-inline: auto; padding-inline: 1.25rem; }
+.btn-brand {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--color-brand); color: #fff; font-weight: 700; font-size: .85rem;
+  padding: .7rem 1.5rem; border-radius: 999px; transition: background .25s, transform .25s;
+}
+.btn-brand:hover { background: var(--color-brand-dark); transform: translateY(-2px); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+/* Focus ring opt-out (search palette input) — upar wala rule unlayered hai,
+   isliye utility layer ka outline-none kaam nahi karta; ye usse bhi upar hai. */
+.no-focus-ring:focus-visible { outline: none; }
+/* Sidebar scroll: functionality rakho, scrollbar dikhao mat */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Search palette ki suggestion list — designed scrollbar:
+   patli brand thumb (rounded), halka track, hover par dark. */
+.palette-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand) rgba(14, 26, 58, 0.06);
+}
+.palette-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.palette-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 26, 58, 0.06);
+  border-radius: 999px;
+  margin-block: 6px;
+}
+.palette-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand), var(--color-brand-dark));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.palette-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-brand-dark), var(--color-brand-dark));
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* ------------------------------------------------------------------ *
+ * GradientButton (components/ui/gradient-button.tsx)
+ * Animated CSS-variable gradient — colors website theme se:
+ * default = brand amber, variant = forest green.
+ * @property register kiya hai taaki hover par smooth transition chale.
+ * ------------------------------------------------------------------ */
+@property --pos-x { syntax: '<percentage>'; initial-value: 11.14%; inherits: false; }
+@property --pos-y { syntax: '<percentage>'; initial-value: 140%; inherits: false; }
+@property --spread-x { syntax: '<percentage>'; initial-value: 150%; inherits: false; }
+@property --spread-y { syntax: '<percentage>'; initial-value: 180.06%; inherits: false; }
+@property --color-1 { syntax: '<color>'; initial-value: #ffd98a; inherits: false; }
+@property --color-2 { syntax: '<color>'; initial-value: #f7b838; inherits: false; }
+@property --color-3 { syntax: '<color>'; initial-value: #f0a30a; inherits: false; }
+@property --color-4 { syntax: '<color>'; initial-value: #d98f00; inherits: false; }
+@property --color-5 { syntax: '<color>'; initial-value: #8a5a00; inherits: false; }
+@property --border-angle { syntax: '<angle>'; initial-value: 20deg; inherits: true; }
+@property --border-color-1 { syntax: '<color>'; initial-value: hsla(40, 95%, 70%, 0.4); inherits: true; }
+@property --border-color-2 { syntax: '<color>'; initial-value: hsla(40, 95%, 55%, 0.8); inherits: true; }
+@property --stop-1 { syntax: '<percentage>'; initial-value: 37.35%; inherits: false; }
+@property --stop-2 { syntax: '<percentage>'; initial-value: 61.36%; inherits: false; }
+@property --stop-3 { syntax: '<percentage>'; initial-value: 78.42%; inherits: false; }
+@property --stop-4 { syntax: '<percentage>'; initial-value: 89.52%; inherits: false; }
+@property --stop-5 { syntax: '<percentage>'; initial-value: 100%; inherits: false; }
+
+@layer components {
+  .gradient-button {
+    position: relative;
+    appearance: none;
+    cursor: pointer;
+    background: radial-gradient(
+      var(--spread-x) var(--spread-y) at var(--pos-x) var(--pos-y),
+      var(--color-1) var(--stop-1),
+      var(--color-2) var(--stop-2),
+      var(--color-3) var(--stop-3),
+      var(--color-4) var(--stop-4),
+      var(--color-5) var(--stop-5)
+    );
+    transition:
+      --pos-x 0.5s, --pos-y 0.5s, --spread-x 0.5s, --spread-y 0.5s,
+      --color-1 0.5s, --color-2 0.5s, --color-3 0.5s, --color-4 0.5s, --color-5 0.5s,
+      --border-angle 0.5s, --border-color-1 0.5s, --border-color-2 0.5s,
+      --stop-1 0.5s, --stop-2 0.5s, --stop-3 0.5s, --stop-4 0.5s, --stop-5 0.5s,
+      transform 0.15s ease;
+  }
+
+  /* Animated gradient border (mask trick — 1px ring) */
+  .gradient-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(var(--border-angle), var(--border-color-1), var(--border-color-2));
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Hover: amber glow shift (brand palette) */
+  .gradient-button:hover {
+    --pos-x: 0%;
+    --pos-y: 91.51%;
+    --spread-x: 120.24%;
+    --spread-y: 103.18%;
+    --color-1: #ffe6ad;
+    --color-2: #ffd066;
+    --color-3: #f7b838;
+    --color-4: #f0a30a;
+    --color-5: #d98f00;
+    --border-angle: 190deg;
+    --border-color-1: hsla(40, 95%, 88%, 0.2);
+    --border-color-2: hsla(40, 95%, 75%, 0.7);
+    --stop-1: 0%;
+    --stop-2: 8.8%;
+    --stop-3: 21.44%;
+    --stop-4: 71.34%;
+    --stop-5: 85.76%;
+  }
+
+  .gradient-button:active { transform: scale(0.98); }
+
+  /* Variant: forest green (website secondary color) */
+  .gradient-button-variant {
+    --color-1: #22a085;
+    --color-2: #117a63;
+    --color-3: #0b5a48;
+    --color-4: #073e33;
+    --color-5: #04241f;
+    --border-angle: 200deg;
+    --border-color-1: hsla(160, 55%, 60%, 0.4);
+    --border-color-2: hsla(160, 65%, 35%, 0.8);
+  }
+
+  .gradient-button-variant:hover {
+    --pos-x: 0%;
+    --pos-y: 95.51%;
+    --spread-x: 110.24%;
+    --spread-y: 110.2%;
+    --color-1: #2fcaa7;
+    --color-2: #22a085;
+    --color-3: #117a63;
+    --color-4: #0b5a48;
+    --color-5: #073e33;
+    --border-angle: 210deg;
+    --border-color-1: hsla(160, 55%, 88%, 0.25);
+    --border-color-2: hsla(160, 65%, 70%, 0.7);
+    --stop-1: 0%;
+    --stop-2: 10%;
+    --stop-3: 35.44%;
+    --stop-4: 71.34%;
+    --stop-5: 90.76%;
+  }
+
+  .gradient-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    filter: saturate(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-button { transition: none !important; }
+}
+
+
+/* Admin skeleton shimmer (CSS-only, JS nahi) */
+.shimmer { position: relative; overflow: hidden; }
+.shimmer::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: translateX(-100%); animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .shimmer::after { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
